@@ -48,7 +48,7 @@ export const fetchAirQuality = async (lat, lon) => {
         longitude: lon,
         current: [
           "pm2_5", "pm10", "carbon_monoxide",
-          "nitrogen_dioxide", "sulphur_dioxide", "ozone"
+          "nitrogen_dioxide", "sulphur_dioxide", "carbon_dioxide", "ozone"
         ].join(","),
         hourly: ["pm2_5", "pm10"].join(","),
         timezone: "auto",

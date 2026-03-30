@@ -13,6 +13,8 @@ export default function AirQuality({ data }) {
   const pm10 = data.pm10 ?? 0;
   const co   = data.carbon_monoxide ?? 0;
   const no2  = data.nitrogen_dioxide ?? 0;
+  const so2  = data.sulphur_dioxide;
+  const co2  = data.carbon_dioxide;
 
   const aqi = getAQILabel(pm25);
 
@@ -46,6 +48,18 @@ export default function AirQuality({ data }) {
           <p className="text-xs uppercase tracking-widest text-indigo-500 mb-1">NO₂</p>
           <p className="font-mono text-lg text-indigo-200 font-bold">
             {Math.round(no2 * 10) / 10}<span className="text-xs text-indigo-500 ml-1">μmol/m³</span>
+          </p>
+        </div>
+        <div className="bg-white/5 backdrop-blur-sm rounded-lg p-3 border border-white/10">
+          <p className="text-xs uppercase tracking-widest text-indigo-500 mb-1">SO₂</p>
+          <p className="font-mono text-lg text-indigo-200 font-bold">
+            {so2 !== undefined ? Math.round(so2 * 10) / 10 : "--"}<span className="text-xs text-indigo-500 ml-1">μg/m³</span>
+          </p>
+        </div>
+        <div className="bg-white/5 backdrop-blur-sm rounded-lg p-3 border border-white/10">
+          <p className="text-xs uppercase tracking-widest text-indigo-500 mb-1">CO₂</p>
+          <p className="font-mono text-lg text-indigo-200 font-bold">
+            {co2 !== undefined ? Math.round(co2 * 10) / 10 : "--"}<span className="text-xs text-indigo-500 ml-1">ppm</span>
           </p>
         </div>
       </div>
