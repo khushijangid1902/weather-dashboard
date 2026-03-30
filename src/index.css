@@ -1,13 +1,37 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes float-left-to-right {
+  0% { transform: translate(-10%, 0) scale(1); }
+  50% { transform: translate(50vw, -30px) scale(1.1); }
+  100% { transform: translate(110vw, 10px) scale(1); }
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@keyframes float-right-to-left {
+  0% { transform: translate(110%, 50px) scale(1.1); }
+  50% { transform: translate(40vw, -20px) scale(1); }
+  100% { transform: translate(-10vw, 10px) scale(1.2); }
+}
+
+@keyframes float-diagonal {
+  0% { transform: translate(-10vw, 110vh) scale(0.9); }
+  50% { transform: translate(50vw, 50vh) scale(1.2); }
+  100% { transform: translate(110vw, -10vh) scale(1); }
+}
+
+.animate-cloud-1 {
+  animation: float-left-to-right 45s infinite linear;
+}
+
+.animate-cloud-2 {
+  animation: float-right-to-left 55s infinite linear;
+}
+
+.animate-cloud-3 {
+  animation: float-diagonal 60s infinite linear ease-in-out;
+}
+
+.glass-card {
+  @apply bg-white/10 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.3)] rounded-[20px];
 }
